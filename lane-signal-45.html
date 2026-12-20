@@ -1,0 +1,174 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lane Signal 45</title><style>:root{color-scheme:dark;--ground:#0b101b;--paper:#151c2b;--ink:#f5f8ff;--muted:#b5c2d8;--mint:#79ffd6;--amber:#ffce78;--line:#33435c;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 82% 0%,#234036 0,transparent 34rem),radial-gradient(ellipse at 4% 55%,#172545 0,transparent 35rem),var(--ground);min-height:100vh;font:16px system-ui,sans-serif}main{width:min(100%,950px);margin:auto;padding:26px clamp(14px,5vw,44px)}.mast,.eyebrow,footer{font:700 11px var(--mono);letter-spacing:.13em}.mast{display:flex;align-items:center;gap:10px;color:var(--mint);padding-bottom:12px;border-bottom:1px solid var(--line)}.mast span{margin-left:auto;color:var(--muted)}.mark{display:flex;align-items:end;gap:3px;height:14px}.mark i{width:4px;height:7px;background:var(--mint);transform:skew(-13deg)}.mark i:nth-child(2){height:11px}.mark i:nth-child(3){height:14px}header{padding:26px 0 20px}.eyebrow{color:var(--muted)}h1{font-size:clamp(47px,9vw,95px);line-height:1.02;letter-spacing:-.075em;margin:6px 0 10px}h1 span{color:var(--mint)}header p{margin:0;color:var(--muted);line-height:1.5}.game{background:linear-gradient(146deg,#1a2539,var(--paper) 50%);border:1px solid #40506b;border-radius:20px;padding:clamp(12px,3vw,26px);box-shadow:0 22px 72px #0306118a}.metrics{display:flex;align-items:center;gap:clamp(18px,5vw,42px);padding-bottom:12px;border-bottom:1px solid var(--line);font:700 11px var(--mono);letter-spacing:.12em;color:var(--muted)}.metrics b{display:block;color:var(--ink);font-size:30px;letter-spacing:-.06em}.session{margin-left:auto;text-align:right;line-height:1.5}.signal{display:flex;align-items:center;gap:10px;min-height:63px;padding:7px 0}#phase{padding:5px 8px;background:#273650;border:1px solid #53678a;border-radius:6px;font:800 11px var(--mono);letter-spacing:.06em;white-space:nowrap}#phase[data-phase=wait]{color:var(--amber);border-color:#a87842}#phase[data-phase=go]{background:var(--mint);color:#0b241e;border-color:var(--mint)}#status{margin:0;font-size:clamp(14px,2vw,17px);font-weight:720}.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1.7vw,14px)}button{font:inherit;color:inherit;border-radius:10px;cursor:pointer;touch-action:manipulation}button:focus-visible,button[data-lane]:focus{outline:3px solid #ffcf79;outline-offset:3px}.lanes button{position:relative;min-width:0;display:grid;justify-items:center;gap:4px;padding:21px 5px 10px;min-height:114px;background:#1f2b42;border:1px solid #536685;font-weight:700}.lane-no{position:absolute;top:6px;left:8px;font:700 10px var(--mono);color:#c0cde3}.lanes strong{font-size:clamp(26px,5vw,42px);line-height:1.15}.lanes small{font:700 13px var(--mono)}.lanes button:disabled{color:#a9b6cb;cursor:default}.lanes button[data-cue=wait]{color:var(--amber);border:2px dashed var(--amber)}.lanes button[data-cue=go]{color:#10372b;background:var(--mint);border:2px solid #c4fff0}.lanes button[data-cue=go] .lane-no{color:#10372b}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:16px}#start{background:var(--mint);color:#102a27;border:0;padding:11px 17px;min-height:46px;font-weight:800}#hint{margin:0;color:var(--muted);font-size:13px}kbd{font:700 12px var(--mono);border:1px solid #667796;border-radius:4px;padding:0 3px;color:#eff4ff}footer{display:flex;justify-content:space-between;gap:12px;color:var(--muted);margin-top:14px}[hidden]{display:none!important}@media(max-width:420px){main{padding-top:16px}header{padding-top:20px}.lanes button{min-height:101px}.mast,footer{letter-spacing:.07em}footer span:last-child{white-space:nowrap}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.booth-board h2{margin:.5rem 0}.booth-board ol{padding-left:1.5rem}.booth-board li{padding:.3em 0}.booth-board .controls{flex-wrap:wrap;gap:.55rem}.booth-board button{min-height:44px;padding:.45rem .8rem;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}.booth-board button:hover:not(:disabled){border-color:var(--mint)}.booth-board button:disabled{opacity:.5;cursor:default}.booth-board button[hidden]{display:none}
+</style></head><body><main><div class="mast"><div class="mark" aria-hidden="true"><i></i><i></i><i></i></div><b>Lane Signal 45</b><span>OFFLINE ARCADE</span></div><header><div class="eyebrow">01 / REACTION DRILL</div><h1>Lane Signal <span>45</span></h1><p>The signal can change. Wait for GO, then hit the active lane.</p></header><section class="game" aria-label="Signal drill"><div class="metrics"><span>TIME <b id="clock">45</b></span><span>SCORE <b id="score">0</b></span><span class="session">ONE PLAYER<br>45-SECOND RUN</span></div><div class="signal"><span id="phase" aria-hidden="true">READY</span><p id="status" role="status">Practice three cues, then play for 45 seconds.</p></div><div class="lanes" aria-label="Response lanes"><button data-lane="0" disabled><span class="lane-no">01</span><strong aria-hidden="true">◀</strong><span>Left</span><small aria-hidden="true">←</small></button><button data-lane="1" disabled><span class="lane-no">02</span><strong aria-hidden="true">◆</strong><span>Center</span><small aria-hidden="true">↓</small></button><button data-lane="2" disabled><span class="lane-no">03</span><strong aria-hidden="true">▶</strong><span>Right</span><small aria-hidden="true">→</small></button></div><div class="controls"><button id="start">Start practice</button><p id="hint">Tap or use <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd>. Each hit earns 2 points.</p></div></section><footer><span>USE THE SIGNAL, NOT THE GUESS.</span><span>Lane Signal 45 / 01</span></footer></main><script>'use strict';
+const $=id=>document.getElementById(id), buttons=[...document.querySelectorAll('[data-lane]')];
+const name=['Left','Center','Right'];
+let state='idle', pausedFrom=null, token=0, score=0, hits=0, misses=0, index=0, clockStart=0, cue=null;
+let pausedAt=0, pausedTotal=0, timers=new Set(), boardSync=()=>{};
+const held=new Map(), keys=new Set();
+const phase=$('phase'), status=$('status'), startButton=$('start');
+const controls=document.createElement('div');
+controls.className='controls';
+controls.innerHTML='<button type="button" id="booth-pause" hidden>Pause run</button><button type="button" id="booth-abort" hidden>End run without saving</button>';
+startButton.parentElement.after(controls);
+const pauseButton=$('booth-pause'), abortButton=$('booth-abort');
+const live=()=>state==='practice'||state==='play';
+const stamp=()=>(state==='paused'?pausedAt:performance.now())-pausedTotal;
+const label=(code,text)=>{phase.dataset.phase=code;phase.textContent=code.toUpperCase();status.textContent=text;boardSync();};
+function arm(job){
+ const generation=token;
+ job.id=setTimeout(()=>{
+  if(generation!==token||!live()||!timers.has(job))return;
+  if(stamp()<job.at){arm(job);return;}
+  timers.delete(job);job.fn();
+ },Math.max(0,Math.ceil(job.at-stamp())));
+}
+function later(fn,ms){const job={fn,at:stamp()+ms,id:null};timers.add(job);arm(job);}
+function suspendTimers(){token++;for(const job of timers)clearTimeout(job.id);held.clear();}
+function clear(){suspendTimers();timers.clear();cue=null;buttons.forEach(b=>delete b.dataset.cue);}
+function active(){
+ buttons.forEach(b=>b.disabled=!live());
+ startButton.hidden=live()||state==='paused';
+ controls.hidden=!startButton.hidden;
+ pauseButton.hidden=abortButton.hidden=controls.hidden;
+ pauseButton.textContent=state==='paused'?'Resume run':'Pause run';
+}
+function stats(){
+ $('score').textContent=score;
+ const isPlay=state==='play'||state==='paused'&&pausedFrom==='play';
+ $('clock').textContent=isPlay?Math.max(0,Math.ceil((45000-(stamp()-clockStart))/1000)):state==='done'?0:45;
+ boardSync();
+}
+function start(){if(live()||state==='paused')return;clear();pausedTotal=0;score=hits=misses=index=0;state='practice';active();stats();buttons[0].focus({preventScroll:true});nextCue();}
+function beginPlay(){clear();state='play';score=hits=misses=index=0;clockStart=stamp();stats();later(finish,45000);nextCue();tick();}
+function tick(){if(state==='play'){stats();later(tick,100);}}
+function finish(){
+ if(state!=='play')return;
+ clear();state='done';active();startButton.textContent='Next player';stats();
+ label('done',`Final score ${score}. ${hits} ${hits===1?'hit':'hits'}, ${misses} ${misses===1?'miss or false start':'misses or false starts'}.`);
+ startButton.focus({preventScroll:true});booth.record(score,hits);
+}
+let frozen=null;
+function pause(){
+ if(!live())return;
+ if(state==='play'&&stamp()-clockStart>=45000){finish();return;}
+ pausedAt=performance.now();pausedFrom=state;
+ frozen={phase:phase.dataset.phase,text:status.textContent,lanes:buttons.map(b=>b.dataset.cue)};
+ suspendTimers();state='paused';buttons.forEach(b=>delete b.dataset.cue);active();stats();label('paused','Run paused. Resume when ready.');
+ if(!document.hidden)pauseButton.focus({preventScroll:true});
+}
+function resume(){
+ if(state!=='paused'||document.hidden)return;
+ pausedTotal+=performance.now()-pausedAt;state=pausedFrom;pausedFrom=null;active();
+ buttons.forEach((b,i)=>{if(frozen.lanes[i])b.dataset.cue=frozen.lanes[i];});
+ label(frozen.phase,frozen.text);frozen=null;
+ for(const job of [...timers].sort((a,b)=>a.at-b.at))arm(job);
+ stats();buttons[0].focus({preventScroll:true});
+}
+function abort(){
+ if(!live()&&state!=='paused')return;
+ clear();frozen=null;pausedFrom=null;state='idle';score=hits=misses=index=0;active();stats();
+ startButton.textContent='Next player';label('ready','Run ended. No score was saved.');startButton.focus({preventScroll:true});
+}
+function nextCue(){
+ if(!live())return;
+ if(state==='play'&&stamp()-clockStart>=45000)return finish();
+ if(state==='practice'&&index===3){label('ready','Practice complete. Get ready!');later(beginPlay,1000);return;}
+ const practice=state==='practice', i=index++;
+ const from=practice?i%3:Math.floor(Math.random()*3), swaps=practice?i===1:Math.random()<.42;
+ const target=swaps?(from+(Math.random()<.5?1:2))%3:from;
+ cue={target,phase:'wait',end:null};
+ const thisCue=cue;
+ buttons[from].dataset.cue='wait';label('wait',`${practice?'Practice '+(i+1)+'/3. ':''}Wait: ${name[from]}.`);
+ later(()=>{
+  if(cue!==thisCue)return;
+  if(state==='play'&&stamp()-clockStart>=45000)return finish();
+  cue.phase='go';cue.end=stamp()+900;
+  delete buttons[from].dataset.cue;buttons[target].dataset.cue='go';label('go',`GO: ${name[target]}.`);
+  later(()=>{if(cue===thisCue)resolve('miss');},900);
+ },550);
+}
+function resolve(outcome){
+ if(!cue||!live())return;
+ cue=null;buttons.forEach(b=>delete b.dataset.cue);
+ if(outcome==='hit'){score+=2;hits++;}else{score=Math.max(0,score-1);misses++;}
+ stats();label(outcome==='hit'?'hit':'miss',{hit:'Hit! +2',early:'False start. Wait for GO.',wrong:'Wrong lane. Follow the GO signal.',miss:'Missed that cue.'}[outcome]);
+ later(nextCue,330);
+}
+function press(lane,heldAtWait=false){
+ if(!live())return;
+ if(state==='play'&&stamp()-clockStart>=45000)return finish();
+ if(!cue)return;
+ const at=stamp();resolve(heldAtWait||cue.phase!=='go'?'early':at>=cue.end?'miss':lane===cue.target?'hit':'wrong');
+}
+buttons.forEach((b,i)=>{
+ b.addEventListener('pointerdown',e=>{if(!live()||!e.isPrimary||e.button!==0)return;held.set(e.pointerId,{button:b,cue,phase:cue?.phase,token});});
+ b.addEventListener('pointerup',e=>{const down=held.get(e.pointerId);held.delete(e.pointerId);if(!down||down.token!==token||down.button!==b||!down.cue||down.cue!==cue)return;press(i,down.phase!=='go');});
+ b.addEventListener('pointercancel',e=>held.delete(e.pointerId));
+ b.addEventListener('click',e=>{if(e.detail>0||e.pointerType)return;press(i);});
+});
+startButton.addEventListener('click',start);
+pauseButton.addEventListener('click',()=>state==='paused'?resume():pause());
+abortButton.addEventListener('click',abort);
+window.addEventListener('blur',()=>{held.clear();if(live())pause();});
+window.addEventListener('keydown',e=>{
+ const arrow=['ArrowLeft','ArrowDown','ArrowRight'].indexOf(e.key), focused=buttons.indexOf(e.target);
+ const activation=e.key==='Enter'||e.key===' ';
+ const control=e.target===startButton||e.target===pauseButton||e.target===abortButton;
+ if(arrow<0&&!(activation&&(focused>=0||control||keys.has(e.code))))return;
+ const prior=keys.has(e.code);keys.add(e.code);
+ if(activation&&control&&!prior&&!e.repeat)return;
+ e.preventDefault();
+ if(!prior&&!e.repeat&&live())press(arrow>=0?arrow:focused);
+},true);
+window.addEventListener('keyup',e=>{
+ if(!keys.delete(e.code))return;
+ if((e.key==='Enter'||e.key===' ')&&buttons.includes(e.target))e.preventDefault();
+},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&live())pause();});
+
+// This booth's scoreboard lives in the operator tab, not browser storage.
+// No names, telemetry, or cross-session data are retained.
+const booth=(()=>{
+ const board=document.createElement('section');
+ board.className='game booth-board'; board.setAttribute('aria-labelledby','booth-title');
+ board.style.marginTop='1rem';
+ board.innerHTML='<div class="eyebrow">02 / BOOTH SCOREBOARD</div><h2 id="booth-title">Session leaders</h2><p id="booth-summary" role="status">No completed runs yet.</p><ol id="booth-scores" aria-label="Top five results"></ol><div class="controls"><button type="button" id="booth-display">Open spectator display</button><button type="button" id="booth-clear" disabled>Clear session</button><button type="button" id="booth-cancel" hidden>Cancel</button></div>';
+ document.querySelector('main footer').before(board);
+ const summary=$('booth-summary'), list=$('booth-scores'), open=$('booth-display'), clearBoard=$('booth-clear'), cancel=$('booth-cancel');
+ let runs=[], count=0, mirror=null, pending=false;
+ const plural=(n,word)=>`${n} ${word}${n===1?'':'s'}`;
+  function paint(doc,items,caption){
+  const liveStatus=doc.getElementById('booth-live');
+  if(liveStatus){
+   const stage=state==='paused'?'Paused':state==='practice'?'Practice':state==='play'?'Playing':state==='done'?'Completed':'Ready';
+   liveStatus.textContent=`${stage} \u00b7 ${$('clock').textContent}s \u00b7 ${$('score').textContent} points. ${status.textContent}`;
+  }
+  caption.textContent=count===0?'No completed runs yet.':`${plural(count,'completed run')} · top ${runs.length}`;
+  items.replaceChildren(...runs.map(r=>{const li=doc.createElement('li');li.textContent=`${r.points} points · ${plural(r.hits,'hit')} · run ${r.run}`;return li;}));
+ }
+ function draw(){
+  paint(document,list,summary); clearBoard.disabled=count===0;
+  if(mirror&&!mirror.closed){try{paint(mirror.document,mirror.document.querySelector('ol'),mirror.document.querySelector('[role=status]'));}catch{mirror=null;}}
+ }
+ function dismiss(){pending=false;clearBoard.textContent='Clear session';cancel.hidden=true;}
+ clearBoard.addEventListener('click',()=>{
+  if(!pending){pending=true;clearBoard.textContent='Confirm clear';cancel.hidden=false;return;}
+  runs=[];count=0;dismiss();draw();open.focus();
+ });
+ cancel.addEventListener('click',()=>{dismiss();clearBoard.focus();});
+ board.addEventListener('keydown',e=>{if(e.key==='Escape'&&pending){e.preventDefault();dismiss();clearBoard.focus();}});
+ open.addEventListener('click',()=>{
+  if(mirror&&!mirror.closed){mirror.focus();draw();return;}
+  mirror=window.open('','lane-signal-45-spectators','popup,width=900,height=700');
+  if(!mirror){summary.textContent='Pop-up blocked. Allow pop-ups for this page and try again.';return;}
+  const doc=mirror.document;
+  doc.documentElement.lang='en';
+  doc.head.innerHTML='<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#0b101b;color:#f5f8ff;font:clamp(1.25rem,3vw,2.1rem)/1.4 system-ui}main{margin:clamp(1rem,3vh,2rem) auto;padding:0 5vw;max-width:800px}h1{margin:.35em 0;font-size:clamp(2rem,6.5vw,4rem);color:#79ffd6;line-height:1}li{padding:.25em;border-bottom:1px solid #33435c}p{margin:.5em 0;color:#b5c2d8}</style>'; doc.title = 'Lane Signal 45';
+  doc.body.innerHTML='<main><p>Lane Signal 45 / LIVE BOOTH</p><h1>Session leaders</h1><p id="booth-live"></p><p role="status"></p><ol aria-label="Top five results"></ol></main>';
+  draw();
+ });
+ return {sync:draw,record(points,hits){count++;runs=[...runs,{points,hits,run:count}].sort((a,b)=>b.points-a.points||b.hits-a.hits||a.run-b.run).slice(0,5);dismiss();draw();}};
+})();
+boardSync=booth.sync;active();boardSync();
+</script></body></html>
