@@ -3,7 +3,7 @@
 </style></head><body><main><div class="mast"><div class="mark" aria-hidden="true"><i></i><i></i><i></i></div><b>Lane Signal 45</b><span>OFFLINE ARCADE</span></div><header><div class="eyebrow">01 / REACTION DRILL</div><h1>Lane Signal <span>45</span></h1><p>The signal can change. Wait for GO, then hit the active lane.</p></header><section class="game" aria-label="Signal drill"><div class="metrics"><span>TIME <b id="clock">45</b></span><span>SCORE <b id="score">0</b></span><span class="session">ONE PLAYER<br>45-SECOND RUN</span></div><div class="signal"><span id="phase" aria-hidden="true">READY</span><p id="status" role="status">Practice three cues, then play for 45 seconds.</p></div><div class="lanes" aria-label="Response lanes"><button data-lane="0" disabled><span class="lane-no">01</span><strong aria-hidden="true">◀</strong><span>Left</span><small aria-hidden="true">←</small></button><button data-lane="1" disabled><span class="lane-no">02</span><strong aria-hidden="true">◆</strong><span>Center</span><small aria-hidden="true">↓</small></button><button data-lane="2" disabled><span class="lane-no">03</span><strong aria-hidden="true">▶</strong><span>Right</span><small aria-hidden="true">→</small></button></div><div class="controls"><button id="start">Start practice</button><p id="hint">Tap or use <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd>. Each hit earns 2 points.</p></div></section><footer><span>USE THE SIGNAL, NOT THE GUESS.</span><span>Lane Signal 45 / 01</span></footer></main><script>'use strict';
 const $=id=>document.getElementById(id), buttons=[...document.querySelectorAll('[data-lane]')];
 const name=['Left','Center','Right'];
-let state='idle', pausedFrom=null, token=0, score=0, hits=0, misses=0, index=0, clockStart=0, cue=null;
+let state='idle', pausedFrom=null, token=0, score=0, hits=0, misses=0, index=0, clockStart=0, cue=null, reactionTimes=[];
 let pausedAt=0, pausedTotal=0, timers=new Set(), boardSync=()=>{};
 const held=new Map(), keys=new Set();
 const phase=$('phase'), status=$('status'), startButton=$('start');
@@ -39,14 +39,15 @@ function stats(){
  $('clock').textContent=isPlay?Math.max(0,Math.ceil((45000-(stamp()-clockStart))/1000)):state==='done'?0:45;
  boardSync();
 }
-function start(){if(live()||state==='paused')return;clear();pausedTotal=0;score=hits=misses=index=0;state='practice';active();stats();buttons[0].focus({preventScroll:true});nextCue();}
-function beginPlay(){clear();state='play';score=hits=misses=index=0;clockStart=stamp();stats();later(finish,45000);nextCue();tick();}
+function start(){if(live()||state==='paused')return;clear();pausedTotal=0;score=hits=misses=index=0;reactionTimes=[];state='practice';active();stats();buttons[0].focus({preventScroll:true});nextCue();}
+function beginPlay(){clear();state='play';score=hits=misses=index=0;reactionTimes=[];clockStart=stamp();stats();later(finish,45000);nextCue();tick();}
 function tick(){if(state==='play'){stats();later(tick,100);}}
 function finish(){
  if(state!=='play')return;
  clear();state='done';active();startButton.textContent='Next player';stats();
- label('done',`Final score ${score}. ${hits} ${hits===1?'hit':'hits'}, ${misses} ${misses===1?'miss or false start':'misses or false starts'}.`);
- startButton.focus({preventScroll:true});booth.record(score,hits);
+ const rtMsg=reactionTimes.length?` Avg ${Math.round(reactionTimes.reduce((a,b)=>a+b,0)/reactionTimes.length)} ms, fastest ${Math.min(...reactionTimes)} ms.`:' No reaction time.';
+ label('done',`Final score ${score}. ${hits} ${hits===1?'hit':'hits'}, ${misses} ${misses===1?'miss or false start':'misses or false starts'}.${rtMsg}`);
+ startButton.focus({preventScroll:true});booth.record(score,hits,reactionTimes.length?Math.round(reactionTimes.reduce((a,b)=>a+b,0)/reactionTimes.length):null);
 }
 let frozen=null;
 function pause(){
@@ -83,13 +84,14 @@ function nextCue(){
  later(()=>{
   if(cue!==thisCue)return;
   if(state==='play'&&stamp()-clockStart>=45000)return finish();
-  cue.phase='go';cue.end=stamp()+900;
+  cue.phase='go';cue.goStamp=stamp();cue.end=stamp()+900;
   delete buttons[from].dataset.cue;buttons[target].dataset.cue='go';label('go',`GO: ${name[target]}.`);
   later(()=>{if(cue===thisCue)resolve('miss');},900);
  },550);
 }
 function resolve(outcome){
  if(!cue||!live())return;
+ if(outcome==='hit'&&state==='play'&&cue.goStamp!=null)reactionTimes.push(Math.round(stamp()-cue.goStamp));
  cue=null;buttons.forEach(b=>delete b.dataset.cue);
  if(outcome==='hit'){score+=2;hits++;}else{score=Math.max(0,score-1);misses++;}
  stats();label(outcome==='hit'?'hit':'miss',{hit:'Hit! +2',early:'False start. Wait for GO.',wrong:'Wrong lane. Follow the GO signal.',miss:'Missed that cue.'}[outcome]);
@@ -145,7 +147,7 @@ const booth=(()=>{
    liveStatus.textContent=`${stage} \u00b7 ${$('clock').textContent}s \u00b7 ${$('score').textContent} points. ${status.textContent}`;
   }
   caption.textContent=count===0?'No completed runs yet.':`${plural(count,'completed run')} · top ${runs.length}`;
-  items.replaceChildren(...runs.map(r=>{const li=doc.createElement('li');li.textContent=`${r.points} points · ${plural(r.hits,'hit')} · run ${r.run}`;return li;}));
+  items.replaceChildren(...runs.map(r=>{const li=doc.createElement('li');li.textContent=`${r.points} points · ${plural(r.hits,'hit')} · run ${r.run}`+(r.avgRt!=null?` · avg ${r.avgRt} ms`:' · no reaction time');return li;}));
  }
  function draw(){
   paint(document,list,summary); clearBoard.disabled=count===0;
@@ -168,7 +170,7 @@ const booth=(()=>{
   doc.body.innerHTML='<main><p>Lane Signal 45 / LIVE BOOTH</p><h1>Session leaders</h1><p id="booth-live"></p><p role="status"></p><ol aria-label="Top five results"></ol></main>';
   draw();
  });
- return {sync:draw,record(points,hits){count++;runs=[...runs,{points,hits,run:count}].sort((a,b)=>b.points-a.points||b.hits-a.hits||a.run-b.run).slice(0,5);dismiss();draw();}};
+ return {sync:draw,record(points,hits,avgRt){count++;runs=[...runs,{points,hits,run:count,avgRt}].sort((a,b)=>b.points-a.points||b.hits-a.hits||a.run-b.run).slice(0,5);dismiss();draw();}};
 })();
 boardSync=booth.sync;active();boardSync();
 </script></body></html>
